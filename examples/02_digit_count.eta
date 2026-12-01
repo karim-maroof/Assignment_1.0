@@ -1,0 +1,18 @@
+// EXPECT: 13
+digits(number: int): int {
+    count: int = 0
+    do {
+        count = count + 1
+        number = number / 10
+    } while (number > 0)
+    return count
+}
+
+main(): int {
+    // Count the digits on both sides of the transition from 99 to 100.
+    total: int = 0
+    for n: int = 98; n <= 102; n = n + 1 {
+        total = total + digits(n)
+    }
+    return total
+}

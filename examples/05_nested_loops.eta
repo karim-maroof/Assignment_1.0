@@ -1,0 +1,13 @@
+// EXPECT: 60
+main(): int {
+    // Sum every entry of a three-row, four-column multiplication table.
+    checksum: int = 0
+    for row: int = 1; row <= 3; row = row + 1 {
+        column: int = 1
+        do {
+            checksum = checksum + row * column
+            column = column + 1
+        } while (column <= 4)
+    }
+    return checksum
+}

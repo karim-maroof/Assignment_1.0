@@ -1,0 +1,19 @@
+// EXPECT: 81
+main(): int {
+    power: int = 1
+    for exponent: int = 0; exponent < 4; exponent = exponent + 1 {
+        power = power * 3
+    }
+
+    // Group the four factors of 3 into two factors of 9.
+    check: int = 1
+    pairs: int = 0
+    do {
+        check = check * 9
+        pairs = pairs + 1
+    } while (pairs < 2)
+    if (check == power) {
+        return power
+    }
+    return -1
+}

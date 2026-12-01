@@ -1,0 +1,14 @@
+// EXPECT: 12
+main(): int {
+    total: int = 0
+    round: int = 0
+    do {
+        for i: int = 0; i < 2; i = i + 1 {
+            n: int = 0
+            do n = n + 1; while (n < 3);
+            total = total + n
+        }
+        round = round + 1
+    } while (round < 2)
+    return total
+}

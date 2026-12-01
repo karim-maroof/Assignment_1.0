@@ -1,0 +1,29 @@
+// EXPECT: 121334
+// Each body appends 1; each guard call appends 2.
+trace: int = 0
+
+again(iteration: int): bool {
+    trace = trace * 10 + 2
+    return iteration < 3
+}
+
+run(stop: int): int {
+    trace = 0
+    i: int = 0
+    do {
+        trace = trace * 10 + 1
+        i = i + 1
+        if (i == stop) {
+            return trace
+        }
+    }
+    while (again(i))
+    return trace
+}
+
+main(): int {
+    first: int = run(1)
+    second: int = run(2)
+    complete: int = run(0)
+    return first + second + complete
+}

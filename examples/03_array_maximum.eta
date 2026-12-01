@@ -1,0 +1,19 @@
+// EXPECT: -1
+main(): int {
+    values: int[5]
+    for i: int = 0; i < 5; i = i + 1 {
+        distance: int = i - 2
+        values[i] = -1 - distance * distance
+    }
+
+    // All entries are negative, so start with an actual array element.
+    maximum: int = values[0]
+    index: int = 1
+    do {
+        if (values[index] > maximum) {
+            maximum = values[index]
+        }
+        index = index + 1
+    } while (index < 5)
+    return maximum
+}

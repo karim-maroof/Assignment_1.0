@@ -1,0 +1,22 @@
+// EXPECT: 120
+main(): int {
+    product: int = 1
+    for factor: int = 2; factor <= 5; factor = factor + 1 {
+        product = product * factor
+    }
+
+    // Verify the product by undoing each multiplication.
+    check: int = product
+    divisor: int = 5
+    do {
+        if (check % divisor != 0) {
+            return -1
+        }
+        check = check / divisor
+        divisor = divisor - 1
+    } while (divisor > 1)
+    if (check == 1) {
+        return product
+    }
+    return -1
+}

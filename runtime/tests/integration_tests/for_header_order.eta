@@ -1,0 +1,12 @@
+// EXPECT: 123
+main(): int {
+    i: int = 9
+    sum: int = 0
+    for i, sum = 1, 0; i <= 3; sum, i = sum * 10 + i, i + 1 {
+        i: int = 99
+    }
+    for ; false; sum = 0 {
+        sum = 0
+    }
+    return sum
+}
